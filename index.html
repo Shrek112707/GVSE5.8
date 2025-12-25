@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --soft-pink: #ffdde1;
+            --deep-rose: #ad1457;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffafbd, #ffc3a0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- SIDE DESIGNS --- */
+        .side-frame {
+            position: absolute;
+            top: 0;
+            width: 80px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 20px;
+            z-index: 5;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .left-frame { left: 0; }
+        .right-frame { right: 0; }
+
+        .side-glow-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, white, transparent);
+            top: 0;
+            animation: lineMove 4s linear infinite;
+        }
+        .left-line { left: 90px; }
+        .right-line { right: 90px; }
+
+        @keyframes lineMove {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* --- CORNER ORNAMENTS --- */
+        .corner {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            z-index: 6;
+        }
+        .top-left { top: 20px; left: 100px; border-right: none; border-bottom: none; border-radius: 20px 0 0 0; }
+        .bottom-right { bottom: 20px; right: 100px; border-left: none; border-top: none; border-radius: 0 0 20px 0; }
+
+        /* --- MAIN CARD --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 40px;
+            padding: 60px 40px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { 
+            color: white; 
+            letter-spacing: 8px; 
+            font-weight: 200; 
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        input {
+            padding: 20px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            outline: none;
+            width: 80%;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--deep-rose);
+            letter-spacing: 3px;
+            transition: 0.4s;
+        }
+
+        input:focus {
+            transform: scale(1.05);
+            background: #fff;
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        #status {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #fff;
+            background: rgba(173, 20, 87, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- PARTICLES --- */
+        .particle { position: absolute; z-index: 1; pointer-events: none; top: 110vh; }
+        .flower { animation: floatUp 10s linear infinite; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="side-frame left-frame">🌸<br>🌷<br>🌸<br>🌷<br>🌸</div>
+    <div class="side-frame right-frame">🌸<br>🌷<br>🌸<br>🌷<br>🌸</div>
+    <div class="side-glow-line left-line"></div>
+    <div class="side-glow-line right-line"></div>
+
+    <div class="corner top-left"></div>
+    <div class="corner bottom-right"></div>
+
+    <div class="glass-card">
+        <h2>Authentication</h2>
+        <input type="text" id="magicInput" placeholder="SECRET CODE" autofocus>
+        <p id="status"></p>
+    </div>
+
+    <script>
+        // Generate Scatter
+        const syms = ['🌸', '✨', '🤍', '🦋'];
+        for (let i = 0; i < 40; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle flower';
+            p.innerText = syms[Math.floor(Math.random() * syms.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = Math.random() * 20 + 15 + 'px';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            document.body.appendChild(p);
+        }
+
+        const inputField = document.getElementById('magicInput');
+        const statusText = document.getElementById('status');
+        let hasTriggered = false;
+
+        inputField.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            if (val === "ARPON1127" && !hasTriggered) {
+                hasTriggered = true;
+                statusText.style.display = 'block';
+                
+                const now = new Date();
+                const unlockDate = new Date('2026-01-01T00:00:00');
+
+                if (now < unlockDate) {
+                    statusText.innerText = "🌸 You are indeed Hannah! Sadly, it's not January 1st yet. Please come back on January 1st; an email has been sent to you if the verification has went through the system.";
+                } else {
+                    statusText.innerText = "✨ Happy New Year! Sending your gift email now...";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
